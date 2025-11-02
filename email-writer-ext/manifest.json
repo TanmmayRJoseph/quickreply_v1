@@ -1,0 +1,31 @@
+{
+    "name": "QuickReply",
+    "description": "QuickReply an extension to generate replies for emails",
+    "version": "1",
+    "manifest_version": 3,
+    "permissions": [
+        "activeTab",
+        "storage"
+    ],
+
+    "host_permissions": [
+        "http://localhost:8080/*", 
+        "*://mail.google.com/*"
+    ],
+
+    "content_scripts": [{
+            "js": ["content.js"],
+            "matches": ["*://mail.google.com/*"],
+            "css": ["content.css"],
+            "runs_at": "document_end"
+        }],
+    "web_accessible_resources": [
+        {
+            "resources": ["content.css"],
+            "matches": ["*://mail.google.com/*"]
+        }
+    ],
+    "action": {
+        "default_popup": ""
+    }
+}
